@@ -293,7 +293,7 @@ class FVP_Backend extends Featured_Video_Plus {
 			'valid'    => isset( $meta['valid'] ) ? $meta['valid'] : null,
 			'video'    => get_the_post_video( $post['id'], array( 256, 144 ) ),
 			'img'      => $img,
-			'full'     => $meta['full'],
+			'full'     => isset( $meta['full'] ) ? $meta['full'] : '',
 			'provider' => isset( $meta['provider'] ) ? $meta['provider'] : null
 		);
 
