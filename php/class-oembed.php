@@ -459,12 +459,12 @@ class FVP_oEmbed {
 		// parse query
 		$query = parse_url( $url, PHP_URL_QUERY );
 		$query_args = array();
-		parse_str( $query, $query_args );
+		parse_str( $query ? $query : '', $query_args );
 
 		// parse fragment
 		$fragment = parse_url( $url, PHP_URL_FRAGMENT );
 		$fragment_args = array();
-		parse_str( $fragment, $fragment_args );
+		parse_str( $fragment ? $fragment : '', $fragment_args );
 
 		// merge query and fragment args
 		$args = array_merge(
