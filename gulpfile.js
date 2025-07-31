@@ -1,54 +1,35 @@
-/* global require */
+const gulp = require('gulp');
+const less = require('gulp-less');
+const uglify = require('gulp-uglify');
+const rename = require('gulp-rename');
+const readme = require('gulp-readme-to-markdown');
+const del = require('del');
+const path = require('path');
+const merge = require('merge-stream');
 
-var gulp   = require('gulp');
-var less   = require('gulp-less');
-var uglify = require('gulp-uglify');
-var rename = require('gulp-rename');
-var readme = require('gulp-readme-to-markdown');
-var del    = require('del');
-var path   = require('path');
-var merge  = require('merge-stream');
-
-
-// Return the foldername of a given file path.
 function getSubdir(file) {
-  var dir = path.dirname(path.normalize(file));
+  const dir = path.dirname(path.normalize(file));
   return ('.' === dir) ? '' : dir;
 }
 
-
-// Run less, js and readme task and watch them for changes afterwards.
-gulp.task('default', ['less', 'js', 'readme'], function() {
-  gulp.watch(['./js/*.js', '!./js/*.min.js'], ['js']);
-  gulp.watch('./styles/*.less', ['less']);
-  gulp.watch('./readme.txt', ['readme']);
-});
-
-
 // Compile and minify all *.less files in ./styles as *.css
-gulp.task('less', function () {
+function lessTask() {
   return gulp.src(['./styles/*.less', '!**/_*.less'])
-    .pipe(less({
-      cleancss: true
-    }))
+    .pipe(less({ cleancss: true }))
     .pipe(gulp.dest('./styles/'));
-});
-
+}
 
 // Minify all *.js files in ./js as *.min.js
-gulp.task('js', function() {
-  return gulp.src([ './js/*.js', '!./js/*.min.js' ])
+function jsTask() {
+  return gulp.src(['./js/*.js', '!./js/*.min.js'])
     .pipe(uglify())
-    .pipe(rename({
-      suffix: '.min'
-     }))
+    .pipe(rename({ suffix: '.min' }))
     .pipe(gulp.dest('./js'));
-});
-
+}
 
 // Generate README.md etc from the WordPress readme.txt
-gulp.task('readme', function() {
-  return gulp.src([ 'readme.txt' ])
+function readmeTask() {
+  return gulp.src(['readme.txt'])
     .pipe(readme({
       details: false,
       screenshot_ext: 'jpg',
@@ -59,33 +40,37 @@ gulp.task('readme', function() {
       }
     }))
     .pipe(gulp.dest('.'));
-});
-
+}
 
 // Copy everything needed for a SVN release to the /build directory.
-gulp.task('build', ['js', 'less', 'readme'], function() {
-  function copy() {
-    var sources = [
-      'img/*',
-      'js/*',
-      'lng/*',
-      'php/*',
-      'styles/*.css',
-      '*.php',
-      '*.txt',
-      '*.md'
-    ];
+async function buildTask() {
+  await del('./build');
+  const sources = [
+    'img/*',
+    'js/*',
+    'lng/*',
+    'php/*',
+    'styles/*.css',
+    '*.php',
+    '*.txt',
+    '*.md'
+  ];
+  const streams = sources.map(source => {
+    const dir = getSubdir(source);
+    return gulp.src(source).pipe(gulp.dest('./build/' + dir));
+  });
+  return merge(streams);
+}
 
-    var streams = [], stream;
-    sources.forEach(function(source) {
-      var dir = getSubdir(source);
+// Watch files for changes
+function watchTask() {
+  gulp.watch(['./js/*.js', '!./js/*.min.js'], jsTask);
+  gulp.watch('./styles/*.less', lessTask);
+  gulp.watch('./readme.txt', readmeTask);
+}
 
-      stream = gulp.src(source).pipe(gulp.dest('./build/' + dir));
-      streams.push(stream);
-    });
-
-    return merge(streams);
-  }
-
-  return del('./build', copy);
-});
+exports.less = lessTask;
+exports.js = jsTask;
+exports.readme = readmeTask;
+exports.build = gulp.series(jsTask, lessTask, readmeTask, buildTask);
+exports.default = gulp.series(lessTask, jsTask, readmeTask, watchTask);
