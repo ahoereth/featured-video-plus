@@ -16,7 +16,7 @@ class FVP_oEmbed {
 
 	public function __construct() {
 		// Does not extend oEmbed in order to not initialize it a second time.
-		require_once( ABSPATH . '/' . WPINC . '/class-oembed.php' );
+		require_once( ABSPATH . '/' . WPINC . '/class-wp-oembed.php' );
 		$this->oembed = _wp_oembed_get_object();
 
 		add_filter(
