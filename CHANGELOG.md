@@ -1,5 +1,11 @@
 # Changelog #
 
+## 2.3.4: 2025-07-31 ##
+* Update deprecated class-oembed.php reference to class-wp-oembed.php to fix PHP deprecation notice.
+* Fix PHP warning by safely checking 'full' offset in video meta before use.
+* Fix parse_str() deprecation warning by ensuring non-null arguments in parse_url_args().
+* Update dependencies and gulpfile.js for Node 20 and Gulp 4 compatibility.
+
 ## 2.3.3: 2016-12-17 ##
 * Fix frontend ajax requests. ([*](https://wordpress.org/support/topic/video-overlay-does-not-work/))
 

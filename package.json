@@ -1,6 +1,6 @@
 {
   "name": "featured-video-plus",
-  "version": "2.2.3",
+  "version": "2.3.4",
   "description": "A WordPress plugin adding featured image like functionality for videos.",
   "homepage": "http://yrnxt.com/wordpress/featured-video-plus",
   "main": "featured-video-plus.php",
@@ -18,12 +18,15 @@
     "build": "gulp build"
   },
   "devDependencies": {
-    "del": "2.2.x",
-    "gulp": "3.9.x",
-    "gulp-less": "3.1.x",
-    "gulp-readme-to-markdown": "0.2.x",
-    "gulp-rename": "1.2.x",
-    "gulp-uglify": "1.5.x",
-    "merge-stream": "1.0.x"
+    "del": "^6.1.1",
+    "gulp": "^4.0.2",
+    "gulp-less": "^5.0.0",
+    "gulp-readme-to-markdown": "^0.2.1",
+    "gulp-rename": "^2.0.0",
+    "gulp-uglify": "^3.0.2",
+    "merge-stream": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
